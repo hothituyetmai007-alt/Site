@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Trắc Nghiệm Tiếng Anh</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f9; padding: 20px; max-width: 800px; margin: auto; }
+        .header { text-align: center; position: sticky; top: 0; background: #fff; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .score { font-size: 24px; font-weight: bold; color: #2c3e50; }
+        .question-card { background: white; padding: 15px; border-radius: 8px; margin-bottom: 15px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .question-title { font-weight: bold; margin-bottom: 10px; font-size: 16px; }
+        .options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .btn { padding: 10px; border: 1px solid #ccc; background: #fff; border-radius: 5px; cursor: pointer; text-align: left; font-size: 14px; transition: 0.2s; }
+        .btn:hover { background: #f0f0f0; }
+        .correct { background-color: #2eb85c !important; color: white; border-color: #2eb85c; }
+        .incorrect { background-color: #e55353 !important; color: white; border-color: #e55353; }
+        .disabled { pointer-events: none; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h2>Luyện Tập Ngữ Pháp Tiếng Anh</h2>
+    <div class="score">Điểm số: <span id="score">0</span></div>
+</div>
+
+<div id="quiz-container"></div>
+
+<script>
+const quizData = [
+    { id: 18, q: "Question 18. Would you mind _______ me a newspaper while you're on your way to the store?", options: ["A. buy", "B. to buy", "C. buying", "D. bought"], answer: 2 },
+    { id: 19, q: "Question 19. Would you like _______ the next dance with me? I really enjoy dancing, and the music is wonderful tonight.", options: ["A. to have", "B. having", "C. has", "D. had"], answer: 0 },
+    { id: 20, q: "Question 20. Did you remember _______ Ann? - Oh, no. I completely forgot it.", options: ["A. to phone", "B. to phone", "C. phoning", "D. phoned"], answer: 0 },
+    { id: 21, q: "Question 21. He'll try _______ the same mistake again, as he has already learned from his previous experience.", options: ["A. not make", "B. to not make", "C. not making", "D. not to make"], answer: 3 },
+    { id: 22, q: "Question 22. I had to ask the boys _______ playing billiards all day because the noise was too loud and the neighbors were complaining.", options: ["A. to stop", "B. stop", "C. stopping", "D. stops"], answer: 0 },
+    { id: 23, q: "Question 23. My teacher promised _______ me _______ for my next examination, which will be particularly challenging...", options: ["A. to help / prepare", "B. helping / prepare", "C. helping / to prepare", "D. helped / preparing"], answer: 0 },
+    { id: 24, q: "Question 24. Did you manage _______ packing these parcels alone or did you need any help from your colleagues to complete the task?", options: ["A. finish", "B. finishing", "C. to finish", "D. to finishing"], answer: 2 },
+    { id: 25, q: "Question 25. Those shirts need _______, but you needn't do them now because we still have some clean ones to wear.", options: ["A. wash", "B. to wash", "C. washing", "D. to washing"], answer: 2 },
+    { id: 26, q: "Question 26. Jenny always tries to avoid _______ late for school by setting her alarm clock earlier.", options: ["A. to be", "B. being", "C. be", "D. been"], answer: 1 },
+    { id: 27, q: "Question 27. We walked for ten kilometers and then we stopped _______ a rest.", options: ["A. to take", "B. taking", "C. take", "D. Takes"], answer: 0 },
+    { id: 28, q: "Question 28. The pollution rate in this area seems to be _______ slowly because of the growing number of factories and vehicles.", options: ["A. increase", "B. increasing", "C. to be increase", "D. to be increase"], answer: 1 },
+    { id: 29, q: "Question 29. He forgot _______ his phone charger, so he had to buy a new one.", options: ["A. bring", "B. to bring", "C. bringing", "D. brought"], answer: 1 },
+    { id: 30, q: "Question 30. You'd better _______ what you think directly to clarify your opinion and avoid unnecessary arguments.", options: ["A. say", "B. to say", "C. saying", "D. said"], answer: 0 },
+    { id: 31, q: "Question 31. I regret _______ able to attend your birthday party yesterday because I had a previous commitment that I could not cancel.", options: ["A. not to be", "B. to not be", "C. not being", "D. not being"], answer: 2 },
+    { id: 32, q: "Question 32. American women have got used to _______ independently recently, which reflects the ongoing social changes in the country.", options: ["A. live", "B. to live", "C. living", "D. lives"], answer: 2 },
+    { id: 33, q: "Question 33. We won't let you _______ what we are going to do with him until we have made a final decision after considering all the options.", options: ["A. know", "B. to know", "C. knowing", "D. known"], answer: 0 },
+   
